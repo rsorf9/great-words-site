@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="朝の気分や環境に合わせて、世界の偉人の言葉を探せるサイト。">
+    <title>世界の偉人の言葉</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <canvas class="earth-stage" id="earthStage" aria-hidden="true"></canvas>
+    <header class="hero" id="top">
+      <div class="hero__visual" aria-hidden="true">
+        <div class="constellation"></div>
+        <div class="glass-line glass-line--one"></div>
+        <div class="glass-line glass-line--two"></div>
+      </div>
+      <nav class="nav" aria-label="主要ナビゲーション">
+        <a class="brand" href="#top">Great Words</a>
+        <div class="nav__links">
+          <a href="#search">検索</a>
+          <a href="#categories">カテゴリ</a>
+          <a href="#favorites">お気に入り</a>
+        </div>
+      </nav>
+      <section class="hero__content">
+        <p class="eyebrow">Morning Intelligence</p>
+        <h1>今日を動かす言葉を、朝の状態から選ぶ。</h1>
+        <figure class="hero-quote">
+          <blockquote id="heroQuote">困難の中に、機会がある。</blockquote>
+          <figcaption id="heroAuthor">Albert Einstein / 科学者</figcaption>
+        </figure>
+      </section>
+      <a class="scroll-cue" href="#search" aria-label="検索セクションへ移動">
+        <span></span>
+      </a>
+    </header>
+
+    <main>
+      <section class="section section--search" id="search">
+        <div class="section__head">
+          <p class="eyebrow">Intuitive Search</p>
+          <h2>3つ選ぶだけで、今朝の一言へ。</h2>
+          <p class="data-source" id="dataSourceStatus">データ接続を確認しています。</p>
+        </div>
+        <div class="selector-grid" aria-label="直感検索">
+          <div class="selector-panel">
+            <h3>テーマ</h3>
+            <div class="chip-group" id="themeChips"></div>
+          </div>
+          <div class="selector-panel">
+            <h3>気分</h3>
+            <div class="chip-group" id="moodChips"></div>
+          </div>
+          <div class="selector-panel">
+            <h3>朝の状態</h3>
+            <div class="chip-group" id="morningChips"></div>
+          </div>
+        </div>
+
+        <article class="result" id="resultCard" aria-live="polite">
+          <div class="result__meta">
+            <span id="matchLabel">条件一致</span>
+            <span id="resultField">科学者</span>
+          </div>
+          <blockquote id="resultQuote">読み込み中です。</blockquote>
+          <div class="result__author" id="resultAuthor"></div>
+          <p class="result__note" id="resultExplanation"></p>
+          <div class="tag-row" id="resultTags"></div>
+          <div class="result__actions">
+            <button class="icon-button" id="favoriteBtn" type="button" aria-label="お気に入りに保存" title="お気に入りに保存">☆</button>
+            <button class="text-button" id="shareBtn" type="button">共有</button>
+            <button class="text-button" id="nextBtn" type="button">別の言葉</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="section section--recommend">
+        <div class="section__head">
+          <p class="eyebrow">Recommended</p>
+          <h2>朝の状態から、優先度順に抽出。</h2>
+        </div>
+        <div class="recommend-list" id="recommendList"></div>
+      </section>
+
+      <section class="section" id="categories">
+        <div class="section__head">
+          <p class="eyebrow">Category Index</p>
+          <h2>偉人、テーマ、気分からたどる。</h2>
+        </div>
+        <div class="filter-bar">
+          <input id="tagSearch" type="search" placeholder="タグ、著者、分野で検索" aria-label="タグ、著者、分野で検索">
+          <select id="fieldFilter" aria-label="偉人カテゴリ">
+            <option value="">偉人カテゴリすべて</option>
+          </select>
+        </div>
+        <div class="category-columns">
+          <section>
+            <h3>偉人別</h3>
+            <div class="tag-cloud" id="fieldCloud"></div>
+          </section>
+          <section>
+            <h3>テーマ別</h3>
+            <div class="tag-cloud" id="themeCloud"></div>
+          </section>
+          <section>
+            <h3>気分別</h3>
+            <div class="tag-cloud" id="moodCloud"></div>
+          </section>
+        </div>
+        <div class="quote-grid" id="quoteGrid"></div>
+      </section>
+
+      <section class="section section--people">
+        <div class="section__head">
+          <p class="eyebrow">Profiles</p>
+          <h2>言葉の背景を知る。</h2>
+        </div>
+        <div class="profile-grid" id="profileGrid"></div>
+      </section>
+
+      <section class="section section--columns">
+        <div class="section__head">
+          <p class="eyebrow">Editorial</p>
+          <h2>朝と仕事に効く特集。</h2>
+        </div>
+        <div class="column-grid">
+          <article>
+            <span>朝向け</span>
+            <h3>寝不足の朝は、短い言葉で行動を小さく始める。</h3>
+            <p>完璧な気分を待つより、ひとつの動作から流れを作るための名言を集めます。</p>
+          </article>
+          <article>
+            <span>仕事向け</span>
+            <h3>会議前に思考を整える、論理的な一言。</h3>
+            <p>焦りをほどき、判断の軸を戻すために、科学者や経営者の言葉を選びます。</p>
+          </article>
+          <article>
+            <span>落ち込んだ時</span>
+            <h3>失敗を、次の観察へ変える。</h3>
+            <p>痛みを軽く扱わず、それでも前へ進むための静かな言葉を掲載します。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="favorites">
+        <div class="section__head">
+          <p class="eyebrow">Favorites</p>
+          <h2>保存した言葉。</h2>
+        </div>
+        <div class="quote-grid" id="favoriteGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="./docs/category-design.md">カテゴリ設計表</a>
+      <a href="./docs/display-rules.md">表示ルール仕様</a>
+      <a href="./docs/design-guide.md">デザインガイド</a>
+      <a href="./docs/gas-setup.md">GAS接続手順</a>
+      <a href="./data/quotes.csv">CSVテンプレート</a>
+    </footer>
+
+    <script src="./app-config.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
